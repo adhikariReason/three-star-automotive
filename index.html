@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Three Star Automotive, Jonesboro (concept demo)</title>
+<meta name="description" content="Concept website for an auto repair shop in Jonesboro, Arkansas. Not the shop's official site.">
+<style>
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+:root{--wall:#fff;--paint:#2a66a5;--deep:#173f70;--ink:#1c2733;--yellow:#ffd02e;--line:#b9c6d4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--wall);color:var(--ink);font:400 1.1875rem/1.55 Archivo,Arial,sans-serif}
+a{color:inherit}
+:focus-visible{outline:4px solid #d9480f;outline-offset:3px}
+h1,h2,h3,p,dl,dd,ul,figure,blockquote{margin:0;padding:0}
+.in{max-width:1120px;margin:0 auto;padding-inline:clamp(1.125rem,4vw,2.5rem)}
+.note{background:var(--ink);color:#fff;font-size:.9375rem;padding:.5rem 0}
+/* two-tone shop wall */
+.wall{padding-top:clamp(2rem,5vw,3.75rem)}
+h1{font-weight:850;font-stretch:112%;color:var(--paint);font-size:clamp(3rem,12.2vw,9.25rem);line-height:.9;letter-spacing:-.025em;padding-bottom:clamp(1.25rem,3vw,2.25rem)}
+h1 span{display:block}
+.band{background:var(--paint);color:#fff;padding-block:clamp(1.75rem,4vw,3rem)}
+.band .in{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem 4rem;align-items:end}
+.what{font-size:clamp(1.5rem,3vw,2.125rem);line-height:1.25;font-weight:600;max-width:22em}
+.status{margin-top:1rem}
+.acts{display:flex;flex-direction:column;gap:.75rem}
+.btn{display:block;text-decoration:none;font-weight:750;padding:.9rem 1.25rem;text-align:center;border-radius:4px;border:3px solid var(--yellow)}
+.call{background:var(--yellow);color:#14202c;font-size:1.625rem;line-height:1.2}
+.call:hover{background:#ffdf70}
+.dir{border-color:#fff;color:#fff}
+.dir:hover{background:#fff;color:var(--deep)}
+section{padding-block:clamp(3rem,7vw,5.5rem)}
+h2{font-weight:800;font-stretch:106%;font-size:clamp(1.875rem,4.4vw,3.125rem);line-height:1.08;letter-spacing:-.015em;color:var(--paint);max-width:18em}
+header+img{display:block;width:100%;height:auto;max-height:44rem;object-fit:cover}
+.jobs{margin-top:2rem;border-top:4px solid var(--paint)}
+.jobs>div{display:grid;grid-template-columns:1fr 1.25fr;gap:.35rem 4rem;padding-block:1.5rem;border-bottom:1px solid var(--line)}
+.jobs dt{font-size:clamp(1.375rem,2.4vw,1.75rem);font-weight:700;line-height:1.2}
+.jobs b{display:block;color:var(--paint)}
+.jobs dd{max-width:34em}
+.said{background:#e6edf4}
+.said blockquote{font-size:clamp(1.375rem,2.9vw,2rem);line-height:1.35;font-weight:550;max-width:28em}
+.said figure+figure{margin-top:2.25rem}
+.said .big{font-size:clamp(1.75rem,4.6vw,3.25rem);line-height:1.15;font-weight:750;color:var(--deep);max-width:20em}
+.src{margin-top:2.5rem;max-width:40em}
+.find .in{display:grid;grid-template-columns:1fr 1.25fr;gap:2.5rem 4rem}
+address{font-style:normal;font-size:1.375rem;font-weight:600;line-height:1.4;margin:1.25rem 0 1.75rem}
+table{border-collapse:collapse;width:100%;max-width:25rem}
+th,td{text-align:left;padding:.5rem 0;border-bottom:1px solid var(--line);font-weight:400}
+td{text-align:right;font-variant-numeric:tabular-nums}
+tr.now th,tr.now td{font-weight:750;color:var(--paint)}
+.small{font-size:1rem;margin-top:.9rem}
+.map{position:relative;min-height:26rem;background:#dfe7ee;display:grid;place-items:center;padding:1.5rem;text-align:center}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ask{padding-top:0}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{margin-top:1.5rem;border-top:4px solid var(--paint)}
+summary{cursor:pointer;font-weight:700;font-size:1.25rem;padding:1.1rem 0}
+details p{padding-bottom:1.35rem;max-width:38em}
+footer{background:var(--deep);color:#fff;padding-block:2rem}
+.bar{display:none}
+@media(max-width:760px){
+ .band .in,.jobs>div,.find .in{grid-template-columns:1fr}
+ .band .acts{display:none}
+ .bar{position:fixed;z-index:5;inset:auto 0 0;display:grid;grid-template-columns:1.5fr 1fr;gap:.6rem;background:var(--deep);padding:.6rem .75rem calc(.6rem + env(safe-area-inset-bottom))}
+ .bar .btn{padding:.7rem .4rem;font-size:1.1875rem;line-height:1.3}
+ body{padding-bottom:4.75rem}
+ .map{min-height:20rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Map loads only on request, and the privacy note stays folded in the footer */
+.map{align-content:center;gap:.9rem}
+.showmap{font-family:inherit;font-weight:700;font-size:1.125rem;line-height:1.25;color:inherit;background:#fff;border:2px solid currentColor;border-radius:var(--r,4px);padding:.75rem 1.25rem;cursor:pointer}
+footer .priv{margin:.75rem 0 0;border:0;font-size:1rem}
+footer .priv summary{display:inline-block;list-style:none;font-size:1rem;font-weight:400;padding:.35rem 0;text-decoration:underline;text-underline-offset:.2em}
+footer .priv summary::-webkit-details-marker{display:none}
+footer .priv p{padding:.35rem 0 0;max-width:42em}
+.who{display:block;font:650 1.0625rem/1.4 Archivo,Arial,sans-serif;margin-top:.6rem;letter-spacing:0}
+</style>
+</head>
+<body>
+<div class="note"><div class="in">Concept demo for a portfolio. This is not the shop's official website.</div></div>
+<header>
+ <div class="wall"><div class="in"><h1><span>Three Star</span><span>Automotive</span></h1></div></div>
+ <div class="band"><div class="in">
+  <div><p class="what">Mufflers, brakes, air conditioning and general auto repair at 1210 E Johnson Ave in Jonesboro.</p>
+  <p class="status" id="status">Monday to Thursday 7:30 to 5:00, Friday 7:30 to noon.</p></div>
+  <div class="acts"><a class="btn call" href="tel:+18709720960">Call 870-972-0960</a><a class="btn dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Three+Star+Automotive+1210+E+Johnson+Ave+Jonesboro+AR+72401">Get directions</a></div>
+ </div></div>
+</header>
+<img src="photos/bays.jpg" width="1211" height="908" alt="Inside the shop, with a white pickup up on a blue and yellow lift and a red car with its hood open">
+<main>
+<section><div class="in">
+ <h2>What is your car doing?</h2>
+ <dl class="jobs">
+  <div><dt>It got loud. <b>Mufflers and exhaust</b></dt><dd>Leaks, rattles, a pipe hanging down, a muffler that has rusted through. We weld, so ask about a repair before you assume you need a whole new system.</dd></div>
+  <div><dt>It squeals, or the pedal feels soft. <b>Brakes</b></dt><dd>Pads, rotors and brake lines. If the pedal goes to the floor, don't drive it in. Call first.</dd></div>
+  <div><dt>The air blows warm. <b>Air conditioning</b></dt><dd>Tell us if it quit all at once or got weaker over time. That helps narrow it down.</dd></div>
+  <div><dt>It's something else. <b>General auto repair</b></dt><dd>Clunks over bumps, warning lights, things you can't name. Call and describe it the way you'd describe it to a friend.</dd></div>
+ </dl>
+</div></section>
+<section class="said"><div class="in">
+ <figure><blockquote class="big">“Did some muffler welding no one else could do and charged a very reasonable price!”<span class="who">Mitch B.</span></blockquote></figure>
+ <figure><blockquote>“Dropped my vehicle off in the morning before anyone was there to have my front coil spring isolator replaced. Got a call at 1pm that it was done.”<span class="who">Mike M.</span></blockquote></figure>
+ <figure><blockquote>“I’ve been doing business with them for a few years now and they’ve always done a good job on what I needed replaced or repaired.”<span class="who">Jack S.</span></blockquote></figure>
+ <p class="src">From three customers' Google reviews. <a href="https://www.google.com/maps/search/?api=1&amp;query=Three+Star+Automotive+Jonesboro+AR&amp;query_place_id=ChIJzYbVNkIp1IcRnFdKD-OSig8">Read all of them on Google</a>.</p>
+</div></section>
+<section class="find" id="find"><div class="in">
+ <div><h2>Find the shop</h2>
+ <address>1210 E Johnson Ave<br>Jonesboro, AR 72401<br><a href="tel:+18709720960">870-972-0960</a></address>
+ <table id="hours"><tbody>
+ <tr data-d="1"><th scope="row">Monday</th><td>7:30 to 5:00</td></tr><tr data-d="2"><th scope="row">Tuesday</th><td>7:30 to 5:00</td></tr><tr data-d="3"><th scope="row">Wednesday</th><td>7:30 to 5:00</td></tr><tr data-d="4"><th scope="row">Thursday</th><td>7:30 to 5:00</td></tr><tr data-d="5"><th scope="row">Friday</th><td>7:30 to noon</td></tr><tr data-d="6"><th scope="row">Saturday</th><td>Closed</td></tr><tr data-d="0"><th scope="row">Sunday</th><td>Closed</td></tr>
+ </tbody></table>
+ <p class="small">Holiday hours can be different. Call before you drive over.</p></div>
+ <div class="map" data-title="Map to 1210 E Johnson Ave, Jonesboro" data-map="https://www.google.com/maps?q=Three+Star+Automotive,+1210+E+Johnson+Ave,+Jonesboro,+AR+72401&amp;z=15&amp;output=embed"><button class="showmap" type="button">Show the map</button><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Three+Star+Automotive+1210+E+Johnson+Ave+Jonesboro+AR+72401">Open in Google Maps</a></div>
+</div></section>
+<section class="ask"><div class="in">
+ <h2>Before you bring it in</h2>
+ <details><summary>Can I leave my car before you open?</summary><p>Customers have done it. Call the day before so we know it's coming and can tell you what to do with the key.</p></details>
+ <details><summary>What should I have ready when I call?</summary><p>The year, make and model, what the car is doing, and when it started. If a warning light is on, tell us which one.</p></details>
+ <details><summary>How much will it cost?</summary><p>It depends on the car and what we find. Call and ask what it takes to get it looked at.</p></details>
+</div></section>
+</main>
+<footer><div class="in"><p>Three Star Automotive, 1210 E Johnson Ave, Jonesboro, AR 72401</p><p class="small">Student concept, not affiliated with or approved by the shop.</p><p class="small">Photos and reviews are from the Google listing.</p><details class="priv"><summary>Privacy</summary><p>This site has no cookies, forms or visitor tracking, and it doesn't store anything about you. If you tap Show the map, the map comes from Google, which can see your IP address and may set its own cookies. The company that hosts this site may keep basic visit logs.</p></details></div></footer>
+<nav class="bar" aria-label="Contact"><a class="btn call" href="tel:+18709720960">Call the shop</a><a class="btn dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Three+Star+Automotive+1210+E+Johnson+Ave+Jonesboro+AR+72401">Directions</a></nav>
+<script>
+(function(){
+ // Shop time, whatever time zone the visitor is in
+ var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+ var names=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],d=names.indexOf(p.weekday),m=+p.hour*60+ +p.minute;
+ var close=[0,1020,1020,1020,1020,720,0],open=450,s;
+ var row=document.querySelector('[data-d="'+d+'"]');if(row)row.className='now';
+ var md=p.month+'/'+p.day,thanks=p.month==='11'&&d===4&&+p.day>=22&&+p.day<=28;
+ if(['1/1','7/4','12/24','12/25'].indexOf(md)>=0||thanks)s='It\'s a holiday, so call to check hours. Normally Monday to Thursday 7:30 to 5:00, Friday 7:30 to noon.';
+ else if(close[d]&&m>=open&&m<close[d])s='Open now until '+(d===5?'noon':'5:00')+' today.';
+ else if(close[d]&&m<open)s='Closed right now. Opens at 7:30 this morning.';
+ else s='Closed right now. Opens '+(d>=5?'Monday':'tomorrow')+' at 7:30.';
+ document.getElementById('status').textContent=s;
+})();
+// Nothing loads from Google until someone asks for the map
+document.querySelector('.showmap').addEventListener('click',function(){
+ var f=document.createElement('iframe'),m=this.parentNode;f.title=m.dataset.title;f.src=m.dataset.map;m.appendChild(f);f.tabIndex=-1;f.focus();
+});
+</script>
+</body></html>
