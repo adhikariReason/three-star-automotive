@@ -82,6 +82,7 @@ footer .priv p{padding:.35rem 0 0;max-width:42em}
 /* Heads-up when someone calls outside business hours */
 .heads{width:min(30rem,calc(100vw - 2rem));padding:1.5rem;border:0;border-radius:min(var(--r,4px),16px);background:#fff;color:var(--ink)}
 .heads::backdrop{background:rgba(0,0,0,.6)}
+.heads h2:focus{outline:0}
 .heads h2{font-size:1.625rem;line-height:1.2}
 .heads p{margin-top:.75rem}
 .heads .go{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
@@ -135,8 +136,8 @@ footer .priv p{padding:.35rem 0 0;max-width:42em}
 </main>
 <footer><div class="in"><p>Three Star Automotive, 1210 E Johnson Ave, Jonesboro, AR 72401</p><p class="small">Student concept, not affiliated with or approved by the shop.</p><p class="small">Photos and reviews are from the Google listing.</p><details class="priv"><summary>Privacy</summary><p>This site has no cookies, forms or visitor tracking, and it doesn't store anything about you. If you tap Show the map, the map comes from Google, which can see your IP address and may set its own cookies. The company that hosts this site may keep basic visit logs.</p></details></div></footer>
 <nav class="bar" aria-label="Contact"><a class="btn call" href="tel:+18709720960">Call us</a><a class="btn dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Three+Star+Automotive+1210+E+Johnson+Ave+Jonesboro+AR+72401">Directions</a></nav>
-<dialog class="heads" id="heads" aria-labelledby="heads-t" aria-describedby="heads-w"><h2 id="heads-t">We might be closed</h2><p id="heads-w"></p><div class="go"><a class="btn call" href="tel:+18709720960">Call anyway</a><button class="btn later" type="button">Not now</button></div></dialog>
-<dialog class="heads" id="maps" aria-labelledby="maps-t"><h2 id="maps-t">Pick your map app</h2><div class="go"><a class="btn call" id="apple" href="https://maps.apple.com/?daddr=1210%20E%20Johnson%20Ave%2C%20Jonesboro%2C%20AR%2072401">Apple Maps</a><a class="btn call" id="google" href="https://www.google.com/maps/dir/?api=1&amp;destination=Three+Star+Automotive+1210+E+Johnson+Ave+Jonesboro+AR+72401">Google Maps</a><button class="btn later" type="button">Not now</button></div></dialog>
+<dialog class="heads" id="heads" aria-labelledby="heads-t" aria-describedby="heads-w"><h2 id="heads-t" tabindex="-1" autofocus>We might be closed</h2><p id="heads-w"></p><div class="go"><a class="btn call" href="tel:+18709720960">Call anyway</a><button class="btn later" type="button">Not now</button></div></dialog>
+<dialog class="heads" id="maps" aria-labelledby="maps-t"><h2 id="maps-t" tabindex="-1" autofocus>Pick your map app</h2><div class="go"><a class="btn call" id="apple" href="https://maps.apple.com/?daddr=1210%20E%20Johnson%20Ave%2C%20Jonesboro%2C%20AR%2072401">Apple Maps</a><a class="btn call" id="google" href="https://www.google.com/maps/dir/?api=1&amp;destination=Three+Star+Automotive+1210+E+Johnson+Ave+Jonesboro+AR+72401">Google Maps</a><button class="btn later" type="button">Not now</button></div></dialog>
 <script>
 function hours(){
  // Shop time, whatever time zone the visitor is in
