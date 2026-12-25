@@ -11,6 +11,7 @@ Open `index.html` in a browser. It's plain HTML, CSS and JavaScript, with nothin
 ## Details
 
 - Shows whether the business is open now, in Jonesboro time, whatever time zone the visitor is in.
+- Gives people a heads-up before a call goes through when the business is probably closed.
 - Keeps the call and directions buttons at the bottom of the screen on phones.
 - Loads the Google map only when someone asks for it. No cookies, forms or visitor tracking.
 - Asks search engines not to list it, so it can't be confused with the real business.
